@@ -85,17 +85,17 @@
   .work .tag{background:var(--bg2);color:var(--muted);font-size:12px;padding:5px 12px;border-radius:20px}
   .work .open{color:var(--accent);font-weight:600;font-size:15px}
 
-  .pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .pack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch;max-width:860px;margin-inline:auto}
   .pack{border:1px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;transition:all .25s}
   .pack:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-4px)}
-  .pack.featured{border-color:var(--accent);position:relative}
-  .pack.featured::before{content:"Хит";position:absolute;top:-12px;right:24px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px}
+  .pack.featured{border-color:var(--accent)}
   .pack h3{font-size:22px;margin-bottom:6px}
   .pack .price{font-family:var(--disp);font-size:34px;font-weight:700;margin:10px 0 4px}
   .pack ul{list-style:none;margin:20px 0;display:grid;gap:10px}
   .pack li{color:var(--muted);font-size:15px;padding-left:26px;position:relative}
   .pack li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
   .pack .btn{margin-top:auto;text-align:center}
+  .pricing-note{max-width:860px;margin:17px auto 0;color:var(--muted);font-size:14px}
 
   .why{background:var(--bg2)}
   .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
@@ -218,48 +218,33 @@
   </div>
 </section>
 
-<section id="packages">
+<section id="packages" aria-labelledby="packages-title">
   <div class="wrap">
-    <div class="head">
-      <div class="kick">Услуги</div>
-      <h2>Что я делаю</h2>
-      <p>Указаны стартовые цены. Стоимость и объём работ согласуем до начала проекта.</p>
-    </div>
+    <div class="head"><h2 id="packages-title">Сколько стоит сайт</h2></div>
     <div class="pack-grid">
-      <div class="pack">
-        <h3>Визитка</h3>
-        <div class="price">от 15 000 ₽</div>
+      <article class="pack">
+        <h3>Сайт</h3>
+        <p class="price">10 000 ₽</p>
         <ul>
-          <li>Одностраничный сайт</li>
-          <li>Адаптив под телефон</li>
-          <li>Форма заявок на почту</li>
-          <li>Ваши фото и тексты</li>
+          <li>Дизайн и вёрстка для телефона и компьютера</li>
+          <li>Услуги, цены, фотографии и контакты</li>
+          <li>Кнопка ВКонтакте или ссылка на вашу действующую онлайн-запись</li>
+          <li>Публикация сайта</li>
         </ul>
-        <a href="#contact" class="btn btn-ghost">Выбрать</a>
-      </div>
-      <div class="pack featured">
-        <h3>Сайт + запись</h3>
-        <div class="price">от 22 000 ₽</div>
+        <a href="#contact" class="btn btn-ghost">Обсудить сайт</a>
+      </article>
+      <article class="pack featured">
+        <h3>Сайт с настройкой онлайн-записи</h3>
+        <p class="price">15 000 ₽</p>
         <ul>
-          <li>Всё из «Визитки»</li>
-          <li>Онлайн-запись (Dikidi)</li>
-          <li>Оформление по 152-ФЗ</li>
-          <li>Домен и хостинг под ключ</li>
+          <li>Всё, что входит в разработку сайта</li>
+          <li>Настройка услуг, длительности и расписания в сервисе записи</li>
+          <li>Подключение записи к сайту и проверка выбора услуги и времени</li>
         </ul>
-        <a href="#contact" class="btn">Выбрать</a>
-      </div>
-      <div class="pack">
-        <h3>Под ключ</h3>
-        <div class="price">от 35 000 ₽</div>
-        <ul>
-          <li>Всё из «Сайт + запись»</li>
-          <li>Онлайн-оплата / предоплата</li>
-          <li>Уникальный дизайн</li>
-          <li>Поддержка 1 месяц</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost">Выбрать</a>
-      </div>
+        <a href="#contact" class="btn">Обсудить сайт с записью</a>
+      </article>
     </div>
+    <p class="pricing-note">Цены за разработку разовые. Собственный домен и платный тариф сервиса записи оплачиваются отдельно, если понадобятся.</p>
   </div>
 </section>
 
