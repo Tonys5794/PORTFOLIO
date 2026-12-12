@@ -3,12 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Антон — сайты для бьюти-мастеров и салонов</title>
-<meta name="description" content="Делаю сайты с онлайн-записью для мастеров маникюра, барбершопов, тату-студий и салонов. Под ключ: дизайн, запись, запуск.">
+<title>Антон Медведев — сайты для услуг, мебельных и ремонтных компаний</title>
+<meta name="description" content="Разрабатываю сайты для малого бизнеса: онлайн-запись, каталоги и калькуляторы стоимости. Примеры работ и цены от 19 000 ₽.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d5efc'/><text x='50' y='72' font-size='60' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23fff'>A</text></svg>">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Антон — сайты для бьюти-мастеров и салонов">
-<meta property="og:description" content="Сайты с онлайн-записью под ключ. Дизайн, запись, запуск.">
+<meta property="og:title" content="Антон Медведев — сайты для малого бизнеса">
+<meta property="og:description" content="Сайты с онлайн-записью, каталогом и расчётом. Примеры работ и цены от 19 000 ₽.">
+<meta property="og:image" content="https://antonportfolio.ru/images/portfolio-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Антон Медведев. Скриншоты сайтов «Арсель» и «ПРОСВЕТ».">
 <link rel="canonical" href="https://antonportfolio.ru/">
 <meta property="og:url" content="https://antonportfolio.ru/">
 <style>
@@ -24,7 +28,7 @@
   }
   :root{
     --bg:#ffffff; --bg2:#f5f5f8; --ink:#15151f; --muted:#6a6a7a;
-    --accent:#6d5efc; --accent2:#8b7dff; --line:#e7e7ee;
+    --accent:#5544ce; --accent2:#4333b2; --line:#e7e7ee;
     --shadow:0 18px 50px rgba(60,50,120,.12);
     --disp:'Manrope',system-ui,sans-serif; --sans:'Manrope',system-ui,sans-serif;
   }
@@ -42,67 +46,60 @@
   .menu{display:flex;gap:28px;align-items:center}
   .menu a{color:var(--muted);font-size:15px;font-weight:500;transition:color .2s}
   .menu a:hover{color:var(--ink)}
-  .btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 24px;border-radius:12px;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:all .2s}
-  .btn:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(109,94,252,.35)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 20px;border:1px solid transparent;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}
+  .btn:hover{background:var(--accent2)}
   .menu a.btn,.menu a.btn:hover{color:#fff}
   .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-  .btn-ghost:hover{border-color:var(--accent);box-shadow:none}
-  .burger{display:none;font-size:26px;background:none;border:none;color:var(--ink);cursor:pointer}
+  .btn-ghost:hover{background:#f3f0ff;border-color:var(--accent)}
+  .burger{display:none;width:44px;height:44px;font-size:26px;background:none;border:none;color:var(--ink);cursor:pointer}
 
-  .hero{padding:64px 0 55px;background:radial-gradient(60% 70% at 80% 10%,rgba(109,94,252,.1),transparent 70%)}
-  .hero-layout{display:grid;grid-template-columns:1.04fr .96fr;gap:40px;align-items:center}
+  .hero{padding:64px 0;background:linear-gradient(145deg,#fff 40%,#f0eeff)}
+  .hero-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
   .hero-visual{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
   .hero-visual img{width:100%;height:auto;display:block}
   .hero-visual figure{margin:0}
-  .hero-visual figcaption{padding:10px 14px;font-size:14px;color:var(--ink);font-weight:700}
+  .hero-visual figcaption{padding:12px 16px;font-size:14px;color:var(--ink);font-weight:700}
   .hero-visual:hover figcaption{color:var(--accent)}
   :focus-visible{outline:2px solid #5546d7;outline-offset:4px}
-  .hero h1{font-size:clamp(38px,4.3vw,60px);line-height:1.07;margin-bottom:16px;max-width:620px}
-  .hero h1 span{color:var(--accent)}
-  .hero p{font-size:19px;color:var(--muted);max-width:560px;margin-bottom:32px}
-  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero h1{font-size:clamp(38px,4.7vw,65px);font-weight:800;letter-spacing:-.05em;line-height:1.04;margin-bottom:18px;max-width:11ch}
+  .hero p{font-size:19px;color:var(--muted);max-width:450px;margin-bottom:24px}
+  .hero-cta{display:flex;align-items:start;gap:10px;flex-wrap:wrap}
 
-  section{padding:84px 0}
-  .head{max-width:640px;margin:0 auto 50px;text-align:center}
-  .kick{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
-  .head h2{font-size:clamp(30px,4.5vw,44px);line-height:1.1}
-  .head p{color:var(--muted);margin-top:12px}
+  section{padding:64px 0}
+  .head{max-width:700px;margin:0 0 24px}
+  .head h2{font-size:clamp(30px,4.5vw,44px);font-weight:800;line-height:1.12;letter-spacing:-.04em}
+  .head p{color:var(--muted);margin-top:10px}
 
-  .works{background:var(--bg2);padding-top:48px}
-  .works .head{margin:0 0 25px;text-align:left}
-  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .work{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:transform .25s;display:block}
-  .work:hover{transform:translateY(-6px)}
-  .work .prev{aspect-ratio:1120/741;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .works{background:var(--bg2)}
+  .works-group + .works-group{margin-top:52px;padding-top:40px;border-top:1px solid #dcdce8}
+  .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .work{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .work .prev{aspect-ratio:1040/590;overflow:hidden;background:#e5e9e3;border-bottom:1px solid var(--line)}
   .work .prev img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-  .work .prev{background:#e5e9e3}
-  .work .wb{padding:20px;display:flex;flex-direction:column;flex:1}
-  .work{display:flex;flex-direction:column}
-  .work .open{margin-top:auto}
-  .work h3{font-size:22px;margin-bottom:6px}
-  .work .cat{color:var(--muted);font-size:14px;margin-bottom:12px}
-  .work .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .work .tag{background:var(--bg2);color:var(--muted);font-size:12px;padding:5px 12px;border-radius:20px}
-  .work .open{color:var(--accent);font-weight:600;font-size:15px}
+  .work .wb{padding:20px 24px;display:flex;flex-direction:column;flex:1}
+  .work h3{font-size:25px;font-weight:800;margin-bottom:3px}
+  .work .cat{color:var(--muted);font-size:14px;margin-bottom:8px}
+  .work p{margin-bottom:16px}
+  .work-links{display:flex;gap:2px 18px;flex-wrap:wrap;margin-top:auto}
+  .work-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:800;font-size:15px}
+  .work-links a:hover{text-decoration:underline;text-underline-offset:4px}
 
-  .pack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch;max-width:860px;margin-inline:auto}
-  .pack{border:1px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;transition:all .25s}
-  .pack:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-4px)}
-  .pack.featured{border-color:var(--accent)}
-  .pack h3{font-size:22px;margin-bottom:6px}
-  .pack .price{font-family:var(--disp);font-size:34px;font-weight:700;margin:10px 0 4px}
-  .pack ul{list-style:none;margin:20px 0;display:grid;gap:10px}
+  .pack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .pack{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+  .pack h3{font-size:21px;font-weight:800;line-height:1.3}
+  .pack .price{font-family:var(--disp);font-size:32px;line-height:1.2;font-weight:800;margin:10px 0;color:var(--accent)}
+  .pack ul{list-style:none;margin:14px 0 20px;display:grid;gap:8px}
   .pack li{color:var(--muted);font-size:15px;padding-left:26px;position:relative}
   .pack li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
-  .pack .btn{margin-top:auto;text-align:center}
-  .pricing-note{max-width:860px;margin:17px auto 0;color:var(--muted);font-size:14px}
+  .pack .btn{margin-top:auto;text-align:center;align-self:start}
+  .pricing-note{max-width:760px;margin:17px 0 0;color:var(--muted);font-size:15px}
 
   .why{background:var(--bg2)}
-  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-  .why-item{background:#fff;border-radius:18px;padding:26px;box-shadow:var(--shadow)}
-  .why-item .ic{width:48px;height:48px;border-radius:12px;background:rgba(109,94,252,.12);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px}
-  .why-item h3{font-size:18px;margin-bottom:6px}
-  .why-item p{color:var(--muted);font-size:14px}
+  .why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;counter-reset:work-step}
+  .why-item{border-top:1px solid #dcdce8;padding-top:14px;counter-increment:work-step}
+  .why-item h3{font-size:18px;font-weight:800;margin-bottom:6px}
+  .why-item h3::before{content:counter(work-step) ". ";color:var(--accent)}
+  .why-item p{color:var(--muted);font-size:15px}
 
   .contact{text-align:center}
   .contact-box{max-width:640px;margin:0 auto;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:28px;padding:56px 40px;color:#fff;box-shadow:0 24px 60px rgba(109,94,252,.35)}
@@ -127,17 +124,21 @@
     .menu{position:fixed;inset:70px 0 auto 0;flex-direction:column;background:#fff;padding:22px;gap:18px;border-bottom:1px solid var(--line);display:none}
     .menu.open{display:flex}
     .burger{display:block}
-    .work-grid,.pack-grid,.why-grid,.hero-layout{grid-template-columns:1fr}
-    .hero{padding:38px 0}
+    .why-grid,.hero-layout{grid-template-columns:1fr}
+    .hero{padding:36px 0}
     .hero-layout{gap:23px}
     .hero p{margin-bottom:20px}
     .hero-visual{max-width:560px}
-    .works{padding-top:36px}
-    section{padding:60px 0}
+    section{padding:46px 0}
+  }
+  @media(max-width:620px){
+    .work-grid,.pack-grid{grid-template-columns:1fr;gap:16px}
+    .works-group + .works-group{margin-top:36px;padding-top:30px}
+    .work .wb,.pack{padding:17px}
   }
   @media(max-width:420px){
     .wrap{padding-inline:17px}
-    .hero h1{font-size:clamp(35px,10.5vw,43px)}
+    .hero h1{font-size:clamp(36px,11vw,45px)}
     .hero p{font-size:17px}
     .contact-box{padding:32px 18px}
   }
@@ -150,12 +151,12 @@
 
 <header>
   <div class="wrap">
-    <nav>
-      <div class="logo">Антон<span>.</span>сайты</div>
+    <nav aria-label="Основная навигация">
+      <a class="logo" href="/">Антон<span>.</span>сайты</a>
       <div class="menu" id="menu">
         <a href="#works" onclick="closeMenu()">Работы</a>
-        <a href="#packages" onclick="closeMenu()">Услуги</a>
-        <a href="#why" onclick="closeMenu()">Почему я</a>
+        <a href="#packages" onclick="closeMenu()">Цены</a>
+        <a href="#why" onclick="closeMenu()">Как работаю</a>
         <a href="#contact" class="btn" onclick="closeMenu()">Обсудить проект</a>
       </div>
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()">☰</button>
@@ -167,53 +168,107 @@
 <div class="hero">
   <div class="wrap hero-layout">
     <div>
-      <h1>Сайты для <span>мастеров, студий и школ красоты</span></h1>
-      <p>Покажите услуги, цены и работы в одном месте. Подключу привычный для ваших клиентов способ записи.</p>
+      <h1>Сайты для малого бизнеса</h1>
+      <p>Делаю сайты, где можно посмотреть цены, записаться на услугу или рассчитать заказ.</p>
       <div class="hero-cta">
-        <a href="#works" class="btn">Смотреть работы</a>
-        <a href="https://vk.com/antonmedvedev12" class="btn btn-ghost" target="_blank" rel="noopener">Написать во ВКонтакте</a>
+        <a href="#works" class="btn">Сайты с онлайн-записью</a>
+        <a href="#demos" class="btn btn-ghost">Сайты с каталогом и расчётом</a>
       </div>
     </div>
-    <a class="hero-visual" href="https://arselbeauty.github.io/" target="_blank" rel="noopener">
+    <a class="hero-visual" href="https://tonys5794.github.io/forma-mebel/okna/" target="_blank" rel="noopener">
       <figure>
-        <img src="/images/case-arsel.webp" width="1120" height="741" alt="Главная страница сайта студии Арсель" fetchpriority="high">
-        <figcaption>Сайт студии «Арсель», Пермь ↗</figcaption>
+        <img src="/images/prosvet-home.jpg" width="1040" height="590" alt="" fetchpriority="high">
+        <figcaption>ПРОСВЕТ · демо сайта оконной компании ↗</figcaption>
       </figure>
     </a>
   </div>
 </div>
 
-<section id="works" class="works" aria-labelledby="works-title">
+<section class="works" aria-label="Работы">
   <div class="wrap">
-    <div class="head"><h2 id="works-title">Мои работы</h2></div>
-    <div class="work-grid">
-      <a class="work" href="https://arselbeauty.github.io/" target="_blank" rel="noopener">
-        <div class="prev"><img src="/images/case-arsel.webp" width="1120" height="741" alt="" loading="lazy"></div>
-        <div class="wb">
-          <h3>Студия «Арсель»</h3>
-          <div class="cat">Салон красоты · Пермь</div>
-          <div class="tags"><span class="tag">Два филиала</span><span class="tag">Прайс и онлайн-запись</span></div>
-          <span class="open">Открыть сайт ↗</span>
-        </div>
-      </a>
-      <a class="work" href="https://arselbeauty.github.io/school/" target="_blank" rel="noopener">
-        <div class="prev"><img src="/images/case-arsel-school.webp" width="1120" height="741" alt="" loading="lazy"></div>
-        <div class="wb">
-          <h3>Школа «Арсель»</h3>
-          <div class="cat">Обучение мастеров · Пермь</div>
-          <div class="tags"><span class="tag">Программы и цены</span><span class="tag">Работы учениц</span></div>
-          <span class="open">Открыть сайт ↗</span>
-        </div>
-      </a>
-      <a class="work" href="https://tonys5794.github.io/elena/" target="_blank" rel="noopener">
-        <div class="prev"><img src="/images/case-elena.webp" width="1120" height="741" alt="" loading="lazy"></div>
-        <div class="wb">
-          <h3>Кабинет Елены</h3>
-          <div class="cat">Услуги и обучение · Иркутск</div>
-          <div class="tags"><span class="tag">Прайс услуг</span><span class="tag">Депиляция и педикюр</span></div>
-          <span class="open">Открыть сайт ↗</span>
-        </div>
-      </a>
+    <div id="works" class="works-group">
+      <div class="head"><h2>Сайты с записью</h2></div>
+      <div class="work-grid">
+        <article class="work">
+          <div class="prev"><img src="/images/case-arsel.webp" width="1120" height="741" alt="" loading="lazy"></div>
+          <div class="wb">
+            <h3>«Арсель»</h3>
+            <div class="cat">Студия и школа красоты · Пермь</div>
+            <p>На сайте студии можно выбрать один из двух филиалов, посмотреть прайс и перейти к записи. У школы своя страница с программами, ценами и работами учениц.</p>
+            <div class="work-links">
+              <a href="https://arselbeauty.github.io/" target="_blank" rel="noopener">Сайт студии ↗</a>
+              <a href="https://arselbeauty.github.io/school/" target="_blank" rel="noopener">Сайт школы ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="work">
+          <div class="prev"><img src="/images/case-elena.webp" width="1120" height="741" alt="" loading="lazy"></div>
+          <div class="wb">
+            <h3>Кабинет Елены</h3>
+            <div class="cat">Депиляция, педикюр и обучение · Иркутск</div>
+            <p>На одной странице собраны прайс на процедуры, программы обучения и контакты для записи.</p>
+            <div class="work-links">
+              <a href="https://tonys5794.github.io/elena/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div id="demos" class="works-group">
+      <div class="head">
+        <h2>Сайты с каталогом и расчётом</h2>
+        <p>Интерактивные демо для оконных, мебельных и ремонтных компаний. Можно открыть карточку, изменить параметры и посмотреть результат.</p>
+      </div>
+      <div class="work-grid">
+        <article class="work">
+          <div class="prev"><img src="/images/prosvet-calc.jpg" width="1040" height="590" alt="" loading="lazy"></div>
+          <div class="wb">
+            <h3>ПРОСВЕТ</h3>
+            <div class="cat">Окна и остекление</div>
+            <p>Посетитель задаёт размеры и комплектацию, видит ориентир по стоимости и может передать параметры в заявку на замер.</p>
+            <div class="work-links">
+              <a href="https://tonys5794.github.io/forma-mebel/okna/calc.html" target="_blank" rel="noopener">Попробовать расчёт окон ↗</a>
+              <a href="https://tonys5794.github.io/forma-mebel/okna/" target="_blank" rel="noopener">Открыть ПРОСВЕТ ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="work">
+          <div class="prev"><img src="/images/forma-product.jpg" width="1040" height="590" alt="" loading="lazy"></div>
+          <div class="wb">
+            <h3>ФОРМА</h3>
+            <div class="cat">Мебель на заказ</div>
+            <p>В каталоге можно сравнить модели, открыть карточку кухни с материалами и комплектацией и запросить расчёт.</p>
+            <div class="work-links">
+              <a href="https://tonys5794.github.io/forma-mebel/#product/1" target="_blank" rel="noopener">Посмотреть карточку кухни ↗</a>
+              <a href="https://tonys5794.github.io/forma-mebel/" target="_blank" rel="noopener">Открыть ФОРМУ ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="work">
+          <div class="prev"><img src="/images/liniya-calc.jpg" width="1040" height="590" alt="" loading="lazy"></div>
+          <div class="wb">
+            <h3>ЛИНИЯ</h3>
+            <div class="cat">Натяжные потолки</div>
+            <p>Калькулятор показывает, как площадь, освещение и периметр влияют на смету потолка.</p>
+            <div class="work-links">
+              <a href="https://tonys5794.github.io/forma-mebel/potolki/calc.html?area=12&amp;line=4" target="_blank" rel="noopener">Открыть пример расчёта ↗</a>
+              <a href="https://tonys5794.github.io/forma-mebel/potolki/" target="_blank" rel="noopener">Открыть ЛИНИЮ ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="work">
+          <div class="prev"><img src="/images/kontur-estimate.jpg" width="1040" height="590" alt="" loading="lazy"></div>
+          <div class="wb">
+            <h3>КОНТУР</h3>
+            <div class="cat">Ремонт квартир</div>
+            <p>Посетитель может задать площадь и тип ремонта и посмотреть отдельный пример сметы с ценами по видам работ.</p>
+            <div class="work-links">
+              <a href="https://tonys5794.github.io/forma-mebel/remont/calc.html#sample-budget" target="_blank" rel="noopener">Посмотреть пример сметы ↗</a>
+              <a href="https://tonys5794.github.io/forma-mebel/remont/" target="_blank" rel="noopener">Открыть КОНТУР ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -223,43 +278,61 @@
     <div class="head"><h2 id="packages-title">Сколько стоит сайт</h2></div>
     <div class="pack-grid">
       <article class="pack">
-        <h3>Сайт</h3>
-        <p class="price">10 000 ₽</p>
+        <h3>Одностраничный сайт услуг</h3>
+        <p class="price">от 19 000 ₽</p>
         <ul>
           <li>Дизайн и вёрстка для телефона и компьютера</li>
           <li>Услуги, цены, фотографии и контакты</li>
-          <li>Кнопка ВКонтакте или ссылка на вашу действующую онлайн-запись</li>
-          <li>Публикация сайта</li>
+          <li>Кнопка связи или ссылка на действующую онлайн-запись</li>
+          <li>Публикация на вашем домене</li>
         </ul>
         <a href="#contact" class="btn btn-ghost">Обсудить сайт</a>
       </article>
-      <article class="pack featured">
-        <h3>Сайт с настройкой онлайн-записи</h3>
-        <p class="price">15 000 ₽</p>
+      <article class="pack">
+        <h3>Сайт с онлайн-записью</h3>
+        <p class="price">от 27 000 ₽</p>
         <ul>
-          <li>Всё, что входит в разработку сайта</li>
+          <li>Одностраничный сайт для одного филиала</li>
           <li>Настройка услуг, длительности и расписания в сервисе записи</li>
-          <li>Подключение записи к сайту и проверка выбора услуги и времени</li>
+          <li>Подключение сервиса и тестовая запись с телефона</li>
         </ul>
-        <a href="#contact" class="btn">Обсудить сайт с записью</a>
+        <a href="#contact" class="btn btn-ghost">Обсудить сайт с записью</a>
+      </article>
+      <article class="pack">
+        <h3>Сайт с калькулятором</h3>
+        <p class="price">от 39 000 ₽</p>
+        <ul>
+          <li>Сайт услуг и один расчёт по согласованному прайсу</li>
+          <li>Передача параметров и суммы вместе с заявкой</li>
+          <li>Проверка расчёта и доставки заявки</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Обсудить калькулятор</a>
+      </article>
+      <article class="pack">
+        <h3>Каталог с расчётом</h3>
+        <p class="price">от 55 000 ₽</p>
+        <ul>
+          <li>Одна категория и до 12 карточек из ваших фото и описаний</li>
+          <li>Один сценарий расчёта и форма заявки</li>
+          <li>Дополнительные категории и админка по отдельной оценке</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Обсудить каталог</a>
       </article>
     </div>
-    <p class="pricing-note">Цены за разработку разовые. Собственный домен и платный тариф сервиса записи оплачиваются отдельно, если понадобятся.</p>
+    <p class="pricing-note">До старта согласуем объём, срок, количество правок и точную сумму. Разработка оплачивается разово. Домен, хостинг и платные сервисы оплачиваются отдельно, если понадобятся.</p>
   </div>
 </section>
 
 <section id="why" class="why">
   <div class="wrap">
     <div class="head">
-      <div class="kick">Почему я</div>
-      <h2>Не просто сайт — инструмент</h2>
+      <h2>Как проходит работа</h2>
     </div>
-    <div class="why-grid">
-      <div class="why-item"><div class="ic">📅</div><h3>Онлайн-запись</h3><p>Клиенты записываются сами 24/7, вам приходят напоминания.</p></div>
-      <div class="why-item"><div class="ic">📱</div><h3>Адаптив</h3><p>Идеально смотрится на телефоне — оттуда приходит большинство.</p></div>
-      <div class="why-item"><div class="ic">⚡</div><h3>Быстрый запуск</h3><p>От макета до живого сайта — за пару дней.</p></div>
-      <div class="why-item"><div class="ic">🛟</div><h3>Поддержка</h3><p>Помогу с правками, обновлением цен и фото.</p></div>
-    </div>
+    <ol class="why-grid" role="list">
+      <li class="why-item"><h3>Собираем материалы</h3><p>Вы присылаете прайс, фото и ссылку на текущий сайт или соцсети. Согласуем, как посетитель запишется или оставит заявку.</p></li>
+      <li class="why-item"><h3>Смотрим сайт на телефоне</h3><p>Показываю страницы и проверяю, что прайс, карточки и кнопки удобно открыть с мобильного.</p></li>
+      <li class="why-item"><h3>Запускаем и проверяем</h3><p>Публикую сайт и вместе с вами проверяю, куда приходит заявка или запись. Передаю доступы.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -267,7 +340,7 @@
   <div class="wrap">
     <div class="contact-box">
       <h2>Обсудим ваш сайт?</h2>
-      <p>Напишите во ВКонтакте, чтобы обсудить задачу и стоимость сайта.</p>
+      <p>Расскажите, чем вы занимаетесь и что клиент должен сделать на сайте. Если есть прайс, соцсети или действующий сайт, приложите ссылку.</p>
       <div class="contact-cta">
         <a href="https://vk.com/antonmedvedev12" class="btn" target="_blank" rel="noopener">ВКонтакте</a>
         <a href="https://t.me/ANtON01205" class="btn btn-o" target="_blank" rel="noopener">Telegram</a>
@@ -301,6 +374,12 @@
     menu.classList.remove('open');
     menuButton.setAttribute('aria-expanded', 'false');
   }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.classList.contains('open')) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
 </script>
 </body>
 </html>
