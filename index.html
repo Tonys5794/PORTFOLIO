@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Антон Медведев — сайты для услуг, мебельных и ремонтных компаний</title>
 <meta name="description" content="Разрабатываю сайты для малого бизнеса: онлайн-запись, каталоги и калькуляторы стоимости. Примеры работ и цены от 19 000 ₽.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d5efc'/><text x='50' y='72' font-size='60' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23fff'>A</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23194777'/><text x='50' y='72' font-size='60' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23fff'>A</text></svg>">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Антон Медведев — сайты для малого бизнеса">
 <meta property="og:description" content="Сайты с онлайн-записью, каталогом и расчётом. Примеры работ и цены от 19 000 ₽.">
@@ -16,172 +16,104 @@
 <link rel="canonical" href="https://antonportfolio.ru/">
 <meta property="og:url" content="https://antonportfolio.ru/">
 <style>
-  @font-face{
-    font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;
-    src:url("/fonts/manrope-cyrillic.woff2") format("woff2");
-    unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
-  }
-  @font-face{
-    font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;
-    src:url("/fonts/manrope-latin.woff2") format("woff2");
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-  }
-  :root{
-    --bg:#ffffff; --bg2:#f5f5f8; --ink:#15151f; --muted:#6a6a7a;
-    --accent:#5544ce; --accent2:#4333b2; --line:#e7e7ee;
-    --shadow:0 18px 50px rgba(60,50,120,.12);
-    --disp:'Manrope',system-ui,sans-serif; --sans:'Manrope',system-ui,sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:82px}
-  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  a{color:inherit;text-decoration:none}
-  h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.5px}
-
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .logo{font-family:var(--disp);font-size:20px;font-weight:700}
-  .logo span{color:var(--accent)}
-  .menu{display:flex;gap:28px;align-items:center}
-  .menu a{color:var(--muted);font-size:15px;font-weight:500;transition:color .2s}
-  .menu a:hover{color:var(--ink)}
-  .btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 20px;border:1px solid transparent;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}
-  .btn:hover{background:var(--accent2)}
-  .menu a.btn,.menu a.btn:hover{color:#fff}
-  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-  .btn-ghost:hover{background:#f3f0ff;border-color:var(--accent)}
-  .burger{display:none;width:44px;height:44px;font-size:26px;background:none;border:none;color:var(--ink);cursor:pointer}
-
-  :focus-visible{outline:2px solid #5546d7;outline-offset:4px}
-  .showcase{padding:38px 0 52px;background:#1f2420;color:#fbf9f2}
-  .showcase-intro{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:end;margin-bottom:28px}
-  .showcase h1{font-size:clamp(34px,4.3vw,60px);font-weight:800;letter-spacing:-.055em;line-height:1.06;max-width:18ch}
-  .showcase-intro p{color:#dfe3d8;line-height:1.55;max-width:34ch;padding-bottom:4px}
+  :root{--paper:#fbfaf7;--ink:#221f1b;--muted:#5e5952;--line:#d8d1c6;--link:#194777}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:20px}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+  .wrap{width:min(100% - 48px,1180px);margin-inline:auto}
+  h1,h2,h3,p,figure{margin:0}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.14}
+  a{color:var(--link);text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:2px solid var(--link);outline-offset:3px}
+  header{border-bottom:1px solid var(--line)}
+  header nav,.menu{display:flex;align-items:center;justify-content:space-between;gap:22px}
+  header nav{min-height:62px}
+  .logo{color:inherit;text-decoration:none}
+  .menu a{padding:10px 0}
+  .burger{display:none;min-height:44px;background:transparent;border:0;color:var(--ink);font:inherit;text-decoration:underline}
+  .showcase{padding-top:32px}
+  .showcase-intro{margin-bottom:26px}
+  .showcase h1{font-size:clamp(34px,4.1vw,54px);margin-bottom:7px}
+  .showcase-intro p{color:var(--muted)}
   .showcase-jumps{display:none}
-  .showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-  .showcase-case{border-radius:18px;overflow:hidden;color:#202b22;background:#f8eddb;padding:20px}
-  .showcase-case.windows{background:#e3efed;color:#173330}
-  .showcase-label{font-size:13px;font-weight:800;letter-spacing:.04em}
-  .showcase-case h2{font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1.1;margin:6px 0 14px}
-  .showcase-case h2 span{display:block;margin-top:5px;font-size:16px;font-weight:700;letter-spacing:0}
-  .studio-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center;padding:12px 12px 0;background:#d6dbc8;border-radius:12px;overflow:hidden}
-  .studio-view{display:block;height:208px;overflow:hidden;border:1px solid #c1cbbd;border-bottom:0;border-radius:10px 10px 0 0;background:#fff}
+  .showcase-case{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2.1fr);gap:30px;border-top:1px solid var(--line);padding:22px 0;align-items:center}
+  .showcase-label,.work .cat{font-size:14px;color:var(--muted)}
+  .showcase-case h2{font-size:36px;margin:4px 0 8px}
+  .showcase-copy p:not(.showcase-label){max-width:29ch}
+  .showcase-actions,.work-links,.pack-links,.contact-cta{display:flex;align-items:center;flex-wrap:wrap;gap:0 16px}
+  .showcase-actions{margin-top:8px}
+  .showcase-actions a,.work-links a,.pack-links a,.btn{display:inline-flex;align-items:center;min-height:44px}
+  .studio-views{display:grid;grid-template-columns:minmax(0,1.55fr) repeat(2,minmax(0,1fr));gap:7px;background:#ece9e1;padding:8px}
+  .studio-view{display:block;min-width:0;height:218px;overflow:hidden;background:white}
   .studio-view img{width:100%;height:auto;display:block}
+  .studio-view.wide img{width:100%;height:100%;object-fit:cover;object-position:top left}
   .studio-view:focus-visible{outline-offset:-3px}
-  .showcase-actions{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;margin-top:12px}
-  .showcase-actions a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:800}
-  .showcase-actions .case-action{background:#263b2d;color:white;border-radius:8px;padding:8px 13px}
-  .showcase-actions .case-action:hover{background:#374f3d}
-  .showcase-actions .case-text:hover{text-decoration:underline;text-underline-offset:3px}
-  .window-preview{display:grid;grid-template-columns:1fr 1.15fr;min-height:220px;border-radius:12px;overflow:hidden;background:#fcfffe;border:1px solid #b9d1cc}
-  .window-preview .sketch{display:grid;place-items:center;align-content:center;gap:10px;min-width:0;padding:16px 9px;background-color:#f0f8f6;background-image:linear-gradient(#dbece8 1px,transparent 1px),linear-gradient(90deg,#dbece8 1px,transparent 1px);background-size:16px 16px}
-  .window-preview .sketch small{font-weight:800}
-  .window-frame{width:min(100%,var(--frame-width,102px));height:80px;display:grid;grid-template-columns:1fr 1fr;border:4px solid #31645b;background:#c4e3df;box-shadow:inset 0 0 0 3px #f4fbfa}
-  .window-frame::after{content:"";grid-column:2;border-left:3px solid #31645b;background:linear-gradient(150deg,transparent 49%,#6ca69e 49% 51%,transparent 51%)}
-  .window-values{min-width:0;padding:14px;align-content:center}
-  .window-values label{display:block;font-size:13px;font-weight:800}
-  .window-values input{display:block;width:100%;min-height:44px;accent-color:#24685a}
-  .window-values .estimate{margin-top:4px;font-size:clamp(21px,3vw,32px);font-weight:800;letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .window-values small{display:block;font-size:12px;line-height:1.45;margin-top:6px}
-  .showcase details{margin-top:5px;font-size:13px}
-  .showcase summary{display:list-item;cursor:pointer;width:fit-content;font-weight:700;padding:5px 0}
-  .showcase details p{margin:5px 0 0}
-
-  section{padding:64px 0}
-  .head{max-width:700px;margin:0 0 24px}
-  .head h2{font-size:clamp(30px,4.5vw,44px);font-weight:800;line-height:1.12;letter-spacing:-.04em}
-  .head p{color:var(--muted);margin-top:10px}
-
-  .works{background:var(--bg2)}
-  .works-group + .works-group{margin-top:52px;padding-top:40px;border-top:1px solid #dcdce8}
-  .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-  .work{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .work .prev{aspect-ratio:1040/590;overflow:hidden;background:#e5e9e3;border-bottom:1px solid var(--line)}
-  .work .prev img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-  .work .mobile-detail{background:#e8e2d7}
+  .window-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);min-height:174px;border:1px solid var(--line);background:#fff}
+  .window-preview .sketch{display:grid;place-items:center;align-content:center;gap:8px;min-width:0;padding:12px 8px;background:#efefeb}
+  .window-frame{width:min(100%,var(--frame-width,102px));height:74px;display:grid;grid-template-columns:1fr 1fr;border:2px solid #474f50;background:#e1e9e9}
+  .window-frame::after{content:"";grid-column:2;border-left:2px solid #474f50;background:linear-gradient(150deg,transparent 49%,#6b7b7c 49% 51%,transparent 51%)}
+  .window-values{min-width:0;padding:12px 16px;align-content:center}
+  .window-values label{display:block;font-size:14px}
+  .window-values input{display:block;width:100%;min-height:44px;accent-color:var(--link)}
+  .window-values input:focus-visible{outline-offset:0}
+  .window-values .estimate{display:block;font-size:clamp(21px,3vw,30px);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .window-values small{display:block;margin-top:5px;color:var(--muted);line-height:1.35}
+  section{padding:44px 0}
+  .head{margin-bottom:18px}
+  .head h2,.contact h2{font-size:clamp(28px,3.8vw,42px)}
+  .head p{color:var(--muted);margin-top:7px}
+  .works .wrap,#packages .wrap,.why .wrap,.contact .wrap{border-top:1px solid var(--line);padding-top:24px}
+  .works-group + .works-group{margin-top:34px}
+  .work-grid,.pack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px}
+  .work{display:flex;flex-direction:column;min-width:0}
+  .work .prev{aspect-ratio:1040/530;overflow:hidden;background:#ece9e1}
+  .work .prev img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
   .work .mobile-detail img{object-fit:contain}
-  .work .wb{padding:20px 24px;display:flex;flex-direction:column;flex:1}
-  .work h3{font-size:25px;font-weight:800;margin-bottom:3px}
-  .work .cat{color:var(--muted);font-size:14px;margin-bottom:8px}
-  .work p{margin-bottom:16px}
-  .case-note{font-size:14px;color:var(--muted);margin:0 0 12px}
-  .case-note summary{width:fit-content;cursor:pointer;color:var(--accent);font-weight:800}
-  .case-note p{margin:8px 0 0}
-  .work-links{display:flex;gap:2px 18px;flex-wrap:wrap;margin-top:auto}
-  .work-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:800;font-size:15px}
-  .work-links a:hover{text-decoration:underline;text-underline-offset:4px}
-
-  .pack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-  .pack{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
-  .pack h3{font-size:21px;font-weight:800;line-height:1.3}
-  .pack .price{font-family:var(--disp);font-size:32px;line-height:1.2;font-weight:800;margin:10px 0;color:var(--accent)}
-  .pack ul{list-style:none;margin:14px 0 20px;display:grid;gap:8px}
-  .pack li{color:var(--muted);font-size:15px;padding-left:26px;position:relative}
-  .pack li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
-  .pack .btn{margin-top:auto;text-align:center;align-self:start}
-  .pack-links{display:flex;flex-wrap:wrap;gap:7px 14px;align-items:center;margin-top:auto}
-  .pack-links a:not(.btn){color:var(--accent);font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px}
-  .pricing-note{max-width:760px;margin:17px 0 0;color:var(--muted);font-size:15px}
-
-  .why{background:var(--bg2)}
-  .why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;counter-reset:work-step}
-  .why-item{border-top:1px solid #dcdce8;padding-top:14px;counter-increment:work-step}
-  .why-item h3{font-size:18px;font-weight:800;margin-bottom:6px}
-  .why-item h3::before{content:counter(work-step) ". ";color:var(--accent)}
-  .why-item p{color:var(--muted);font-size:15px}
-
-  .contact{text-align:center}
-  .contact-box{max-width:640px;margin:0 auto;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:28px;padding:56px 40px;color:#fff;box-shadow:0 24px 60px rgba(109,94,252,.35)}
-  .contact-box h2{font-size:clamp(28px,4.5vw,42px);margin-bottom:12px}
-  .contact-box p{opacity:.92;margin-bottom:28px;font-size:17px}
-  .contact-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .contact-box .btn{background:#fff;color:var(--accent)}
-  .contact-box .btn:hover{background:#f0eeff}
-  .contact-box .btn-o{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff}
-  .contact-box .btn-o:hover{background:rgba(255,255,255,.14)}
-  .contact-list{margin-top:22px;font-size:15px;opacity:.95;overflow-wrap:anywhere}
-  .site-info{width:min(100%,550px);margin:14px auto 0;font-size:14px;text-align:left}
-  .site-info summary{width:fit-content;margin-inline:auto;cursor:pointer;color:var(--ink);font-weight:700}
-  .site-info p{margin-top:8px;overflow-wrap:anywhere}
-  .site-info a{text-decoration:underline;text-underline-offset:3px}
-
-  footer{padding:40px 0;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
-  footer .fine{font-size:13px;margin-top:8px}
-
-
+  .work .wb{padding:12px 0;display:flex;flex-direction:column;flex:1}
+  .work h3,.pack h3{font-size:24px}
+  .work .cat{margin:3px 0 6px}
+  .work p{max-width:56ch}
+  .case-note{font-size:14px;margin-top:8px}
+  summary{cursor:pointer;width:fit-content}
+  .case-note p{margin-top:5px}
+  .work-links{margin-top:auto}
+  .pack{border-top:1px solid var(--line);padding-top:13px;display:flex;flex-direction:column}
+  .pack .price{font-size:25px;margin-top:4px;font-variant-numeric:tabular-nums}
+  .pack ul{margin:12px 0 8px;padding-left:18px;color:var(--muted)}
+  .pack-links{margin-top:auto}
+  .pricing-note,.order-note{max-width:65ch;color:var(--muted);margin-top:10px}
+  .order-note p+p{margin-top:10px}
+  .contact-box p{margin-top:7px;max-width:54ch}
+  .contact-cta{margin-top:8px}
+  .contact-list{overflow-wrap:anywhere}
+  footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted)}
+  footer .fine,.site-info{font-size:14px;margin-top:5px}
+  .site-info p{max-width:65ch;margin-top:6px;overflow-wrap:anywhere}
   @media(max-width:820px){
-    .menu{position:fixed;inset:70px 0 auto 0;flex-direction:column;background:#fff;padding:22px;gap:18px;border-bottom:1px solid var(--line);display:none}
-    .menu.open{display:flex}
-    .burger{display:block}
-    .why-grid{grid-template-columns:1fr}
-    .showcase-intro{grid-template-columns:1fr;gap:10px}
-    .showcase-intro p{max-width:48ch}
-    .window-values{padding:10px}
-    section{padding:46px 0}
+    .showcase-case{gap:16px}
+    .studio-views{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .studio-view.wide{display:none}
+    .studio-view{height:auto;aspect-ratio:390/500}
   }
   @media(max-width:620px){
-    .work-grid,.pack-grid{grid-template-columns:1fr;gap:16px}
-    .showcase{padding:24px 0 34px}
-    .showcase-grid{grid-template-columns:1fr;gap:14px}
-    .showcase-intro{margin-bottom:18px}
-    .showcase-jumps{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:-3px}
-    .showcase-jumps a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
-    .showcase-jumps a:focus-visible{outline-color:#fbf9f2}
-    .showcase-case{padding:14px}
-    .studio-views{padding:8px 8px 0}
-    .studio-view{height:auto;aspect-ratio:390/505}
-    .window-preview{min-height:178px}
-    .works-group + .works-group{margin-top:36px;padding-top:30px}
-    .work .wb,.pack{padding:17px}
-  }
-  @media(max-width:420px){
-    .wrap{padding-inline:17px}
-    .showcase h1{font-size:clamp(32px,9vw,38px)}
-    .contact-box{padding:32px 18px}
-  }
-  @media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+    .wrap{width:calc(100% - 32px)}
+    header nav{min-height:56px;position:relative}
+    .burger{display:block}
+    .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);border:1px solid var(--line);padding:8px 14px;z-index:2}
+    .menu.open{display:grid;gap:0}
+    .showcase{padding-top:22px}
+    .showcase-intro{margin-bottom:12px}
+    .showcase-jumps{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+    .showcase-jumps a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+    .showcase-case,.work-grid,.pack-grid{grid-template-columns:1fr}
+    .showcase-case{gap:9px;padding:15px 0}
+    .showcase-case h2{font-size:31px}
+    .showcase-actions{margin-top:0}
+    .showcase-copy p:not(.showcase-label){max-width:none}
+    .studio-views{max-width:430px}
+    .window-values{padding:9px}
+    section{padding:26px 0}
   }
 </style>
 </head>
@@ -190,14 +122,14 @@
 <header>
   <div class="wrap">
     <nav aria-label="Основная навигация">
-      <a class="logo" href="/">Антон<span>.</span>сайты</a>
+      <a class="logo" href="/">Антон Медведев</a>
       <div class="menu" id="menu">
         <a href="#works" onclick="closeMenu()">Работы</a>
         <a href="#packages" onclick="closeMenu()">Цены</a>
-        <a href="#why" onclick="closeMenu()">Как работаю</a>
+        <a href="#why" onclick="closeMenu()">Как заказать</a>
         <a href="#contact" class="btn" onclick="closeMenu()">Обсудить проект</a>
       </div>
-      <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()">☰</button>
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()">Меню</button>
     </nav>
   </div>
 </header>
@@ -206,8 +138,8 @@
 <div class="showcase">
   <div class="wrap">
     <div class="showcase-intro">
-      <h1>Сайты с записью и расчётом</h1>
-      <p>Я Антон Медведев. Делаю сайты для услуг, мебели и ремонта.</p>
+      <h1>Разработка сайтов</h1>
+      <p>Делаю сайты для салонов, мебельных мастерских и ремонтных компаний.</p>
       <nav class="showcase-jumps" aria-label="Избранные работы">
         <a href="#studio-preview">«Арсель» · запись ↓</a>
         <a href="#windows-preview">ПРОСВЕТ · расчёт ↓</a>
@@ -215,9 +147,19 @@
     </div>
     <div class="showcase-grid">
       <article class="showcase-case" id="studio-preview" aria-labelledby="featured-arsel">
-        <p class="showcase-label">Клиентский сайт · Пермь</p>
-        <h2 id="featured-arsel">«Арсель»<span>Два филиала, прайс и онлайн-запись</span></h2>
+        <div class="showcase-copy">
+          <p class="showcase-label">Студия красоты, Пермь</p>
+          <h2 id="featured-arsel">«Арсель»</h2>
+          <p>Прайс двух филиалов и запись через DIKIDI.</p>
+          <div class="showcase-actions">
+            <a href="https://arselbeauty.github.io/#kontakty" target="_blank" rel="noopener">Открыть запись ↗</a>
+            <a href="#arsel">О проекте</a>
+          </div>
+        </div>
         <div class="studio-views">
+          <a class="studio-view wide" href="https://arselbeauty.github.io/" target="_blank" rel="noopener">
+            <img src="/images/case-arsel.webp" width="1120" height="741" alt="Главная страница студии «Арсель»">
+          </a>
           <a class="studio-view" href="https://arselbeauty.github.io/#ceny" target="_blank" rel="noopener">
             <img src="/images/arsel-prices-mobile.jpg" width="390" height="540" alt="Посмотреть прайс «Арсели» с выбором филиала">
           </a>
@@ -225,29 +167,28 @@
             <img src="/images/arsel-booking-mobile.jpg" width="390" height="540" alt="Открыть онлайн-запись «Арсели»">
           </a>
         </div>
-        <div class="showcase-actions">
-          <a class="case-action" href="https://arselbeauty.github.io/#kontakty" target="_blank" rel="noopener">Посмотреть онлайн-запись ↗</a>
-          <a class="case-text" href="#arsel">О проекте ↓</a>
-        </div>
       </article>
       <article class="showcase-case windows" id="windows-preview" aria-labelledby="featured-prosvet">
-        <p class="showcase-label">Интерактивное демо · Остекление</p>
-        <h2 id="featured-prosvet">ПРОСВЕТ<span>Измените ширину окна и сравните цену</span></h2>
+        <div class="showcase-copy">
+          <p class="showcase-label">Демо для оконной компании</p>
+          <h2 id="featured-prosvet">ПРОСВЕТ</h2>
+          <p>Калькулятор окна по размерам.</p>
+          <div class="showcase-actions">
+            <a id="full-window-calc" href="https://tonys5794.github.io/forma-mebel/okna/calc.html" target="_blank" rel="noopener">Полный расчёт ↗</a>
+            <a href="#prosvet">О проекте</a>
+          </div>
+        </div>
         <div class="window-preview">
           <div class="sketch" aria-hidden="true">
             <div class="window-frame" id="window-frame"></div>
             <small id="window-size">140 × 140 см</small>
           </div>
           <div class="window-values">
-            <label for="window-width">Ширина <span id="window-width-label">140 см</span></label>
+            <label for="window-width">Ширина окна — <span id="window-width-label">140 см</span></label>
             <input id="window-width" type="range" min="60" max="300" step="1" value="140" aria-valuetext="140 см">
             <output class="estimate" for="window-width" id="window-price" aria-live="polite">18 460 ₽</output>
-            <small>Демо-цена за две створки и базовый профиль</small>
+            <small>Базовый профиль, две створки. Цена для примера.</small>
           </div>
-        </div>
-        <div class="showcase-actions">
-          <a class="case-action" id="full-window-calc" href="https://tonys5794.github.io/forma-mebel/okna/calc.html" target="_blank" rel="noopener">Открыть полный расчёт ↗</a>
-          <a class="case-text" href="#prosvet">О проекте ↓</a>
         </div>
       </article>
     </div>
@@ -260,7 +201,7 @@
       <div class="head"><h2>Сайты с записью</h2></div>
       <div class="work-grid">
         <article class="work" id="arsel">
-          <div class="prev"><img src="/images/case-arsel.webp" width="1120" height="741" alt="" loading="lazy"></div>
+          <div class="prev"><img src="/images/case-arsel-school.webp" width="1120" height="741" alt="Страница школы «Арсель»" loading="lazy"></div>
           <div class="wb">
             <h3>«Арсель»</h3>
             <div class="cat">Студия и школа красоты · Пермь</div>
@@ -399,27 +340,23 @@
 
 <section id="why" class="why">
   <div class="wrap">
-    <div class="head">
-      <h2>Как проходит работа</h2>
+    <div class="head"><h2>Как заказать сайт</h2></div>
+    <div class="order-note">
+      <p>Пришлите ссылку на сайт или соцсети и напишите, что нужно: запись, заявки или расчёт. Если есть прайс и фотографии, приложите их. Я предложу состав страниц и назову цену и срок.</p>
+      <p>После согласования соберу сайт и опубликую его на вашем домене. Если есть запись или форма, проверим её перед сдачей. Доступы передам вам.</p>
     </div>
-    <ol class="why-grid" role="list">
-      <li class="why-item"><h3>Собираем материалы</h3><p>Вы присылаете прайс, фото и ссылку на текущий сайт или соцсети. Согласуем, как посетитель запишется или оставит заявку.</p></li>
-      <li class="why-item"><h3>Смотрим сайт на телефоне</h3><p>Показываю страницы и проверяю, что прайс, карточки и кнопки удобно открыть с мобильного.</p></li>
-      <li class="why-item"><h3>Запускаем и проверяем</h3><p>Публикую сайт и вместе с вами проверяю, куда приходит заявка или запись. Передаю доступы.</p></li>
-    </ol>
   </div>
 </section>
 
 <section id="contact" class="contact">
   <div class="wrap">
     <div class="contact-box">
-      <h2>Обсудим ваш сайт?</h2>
-      <p>Расскажите, чем вы занимаетесь и что клиент должен сделать на сайте. Если есть прайс, соцсети или действующий сайт, приложите ссылку.</p>
+      <h2>Связаться со мной</h2>
       <div class="contact-cta">
         <a href="https://vk.com/antonmedvedev12" class="btn" target="_blank" rel="noopener">ВКонтакте</a>
         <a href="https://t.me/ANtON01205" class="btn btn-o" target="_blank" rel="noopener">Telegram</a>
       </div>
-      <div class="contact-list"><a href="mailto:anthonmedvedevv@yandex.ru" style="color:#fff">anthonmedvedevv@yandex.ru</a></div>
+      <div class="contact-list"><a href="mailto:anthonmedvedevv@yandex.ru">anthonmedvedevv@yandex.ru</a></div>
     </div>
   </div>
 </section>
@@ -427,7 +364,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="logo" style="justify-content:center">Антон<span>.</span>сайты</div>
+    <div class="logo" style="justify-content:center">Антон Медведев</div>
     <div class="fine">© 2026 · Антон Медведев</div>
     <details class="site-info">
       <summary>О сайте и данных</summary>
