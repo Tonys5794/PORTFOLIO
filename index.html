@@ -53,17 +53,40 @@
   .btn-ghost:hover{background:#f3f0ff;border-color:var(--accent)}
   .burger{display:none;width:44px;height:44px;font-size:26px;background:none;border:none;color:var(--ink);cursor:pointer}
 
-  .hero{padding:64px 0;background:linear-gradient(145deg,#fff 40%,#f0eeff)}
-  .hero-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-  .hero-visual{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
-  .hero-visual img{width:100%;height:auto;display:block}
-  .hero-visual figure{margin:0}
-  .hero-visual figcaption{padding:12px 16px;font-size:14px;color:var(--ink);font-weight:700}
-  .hero-visual:hover figcaption{color:var(--accent)}
   :focus-visible{outline:2px solid #5546d7;outline-offset:4px}
-  .hero h1{font-size:clamp(38px,4.7vw,65px);font-weight:800;letter-spacing:-.05em;line-height:1.04;margin-bottom:18px;max-width:11ch}
-  .hero p{font-size:19px;color:var(--muted);max-width:450px;margin-bottom:24px}
-  .hero-cta{display:flex;align-items:start;gap:10px;flex-wrap:wrap}
+  .showcase{padding:38px 0 52px;background:#1f2420;color:#fbf9f2}
+  .showcase-intro{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:end;margin-bottom:28px}
+  .showcase h1{font-size:clamp(34px,4.3vw,60px);font-weight:800;letter-spacing:-.055em;line-height:1.06;max-width:18ch}
+  .showcase-intro p{color:#dfe3d8;line-height:1.55;max-width:34ch;padding-bottom:4px}
+  .showcase-jumps{display:none}
+  .showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+  .showcase-case{border-radius:18px;overflow:hidden;color:#202b22;background:#f8eddb;padding:20px}
+  .showcase-case.windows{background:#e3efed;color:#173330}
+  .showcase-label{font-size:13px;font-weight:800;letter-spacing:.04em}
+  .showcase-case h2{font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1.1;margin:6px 0 14px}
+  .showcase-case h2 span{display:block;margin-top:5px;font-size:16px;font-weight:700;letter-spacing:0}
+  .studio-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center;padding:12px 12px 0;background:#d6dbc8;border-radius:12px;overflow:hidden}
+  .studio-view{display:block;height:208px;overflow:hidden;border:1px solid #c1cbbd;border-bottom:0;border-radius:10px 10px 0 0;background:#fff}
+  .studio-view img{width:100%;height:auto;display:block}
+  .studio-view:focus-visible{outline-offset:-3px}
+  .showcase-actions{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .showcase-actions a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:800}
+  .showcase-actions .case-action{background:#263b2d;color:white;border-radius:8px;padding:8px 13px}
+  .showcase-actions .case-action:hover{background:#374f3d}
+  .showcase-actions .case-text:hover{text-decoration:underline;text-underline-offset:3px}
+  .window-preview{display:grid;grid-template-columns:1fr 1.15fr;min-height:220px;border-radius:12px;overflow:hidden;background:#fcfffe;border:1px solid #b9d1cc}
+  .window-preview .sketch{display:grid;place-items:center;align-content:center;gap:10px;min-width:0;padding:16px 9px;background-color:#f0f8f6;background-image:linear-gradient(#dbece8 1px,transparent 1px),linear-gradient(90deg,#dbece8 1px,transparent 1px);background-size:16px 16px}
+  .window-preview .sketch small{font-weight:800}
+  .window-frame{width:min(100%,var(--frame-width,102px));height:80px;display:grid;grid-template-columns:1fr 1fr;border:4px solid #31645b;background:#c4e3df;box-shadow:inset 0 0 0 3px #f4fbfa}
+  .window-frame::after{content:"";grid-column:2;border-left:3px solid #31645b;background:linear-gradient(150deg,transparent 49%,#6ca69e 49% 51%,transparent 51%)}
+  .window-values{min-width:0;padding:14px;align-content:center}
+  .window-values label{display:block;font-size:13px;font-weight:800}
+  .window-values input{display:block;width:100%;min-height:44px;accent-color:#24685a}
+  .window-values .estimate{margin-top:4px;font-size:clamp(21px,3vw,32px);font-weight:800;letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .window-values small{display:block;font-size:12px;line-height:1.45;margin-top:6px}
+  .showcase details{margin-top:5px;font-size:13px}
+  .showcase summary{display:list-item;cursor:pointer;width:fit-content;font-weight:700;padding:5px 0}
+  .showcase details p{margin:5px 0 0}
 
   section{padding:64px 0}
   .head{max-width:700px;margin:0 0 24px}
@@ -76,10 +99,15 @@
   .work{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
   .work .prev{aspect-ratio:1040/590;overflow:hidden;background:#e5e9e3;border-bottom:1px solid var(--line)}
   .work .prev img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .work .mobile-detail{background:#e8e2d7}
+  .work .mobile-detail img{object-fit:contain}
   .work .wb{padding:20px 24px;display:flex;flex-direction:column;flex:1}
   .work h3{font-size:25px;font-weight:800;margin-bottom:3px}
   .work .cat{color:var(--muted);font-size:14px;margin-bottom:8px}
   .work p{margin-bottom:16px}
+  .case-note{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .case-note summary{width:fit-content;cursor:pointer;color:var(--accent);font-weight:800}
+  .case-note p{margin:8px 0 0}
   .work-links{display:flex;gap:2px 18px;flex-wrap:wrap;margin-top:auto}
   .work-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:800;font-size:15px}
   .work-links a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -92,6 +120,8 @@
   .pack li{color:var(--muted);font-size:15px;padding-left:26px;position:relative}
   .pack li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
   .pack .btn{margin-top:auto;text-align:center;align-self:start}
+  .pack-links{display:flex;flex-wrap:wrap;gap:7px 14px;align-items:center;margin-top:auto}
+  .pack-links a:not(.btn){color:var(--accent);font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px}
   .pricing-note{max-width:760px;margin:17px 0 0;color:var(--muted);font-size:15px}
 
   .why{background:var(--bg2)}
@@ -124,22 +154,30 @@
     .menu{position:fixed;inset:70px 0 auto 0;flex-direction:column;background:#fff;padding:22px;gap:18px;border-bottom:1px solid var(--line);display:none}
     .menu.open{display:flex}
     .burger{display:block}
-    .why-grid,.hero-layout{grid-template-columns:1fr}
-    .hero{padding:36px 0}
-    .hero-layout{gap:23px}
-    .hero p{margin-bottom:20px}
-    .hero-visual{max-width:560px}
+    .why-grid{grid-template-columns:1fr}
+    .showcase-intro{grid-template-columns:1fr;gap:10px}
+    .showcase-intro p{max-width:48ch}
+    .window-values{padding:10px}
     section{padding:46px 0}
   }
   @media(max-width:620px){
     .work-grid,.pack-grid{grid-template-columns:1fr;gap:16px}
+    .showcase{padding:24px 0 34px}
+    .showcase-grid{grid-template-columns:1fr;gap:14px}
+    .showcase-intro{margin-bottom:18px}
+    .showcase-jumps{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:-3px}
+    .showcase-jumps a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+    .showcase-jumps a:focus-visible{outline-color:#fbf9f2}
+    .showcase-case{padding:14px}
+    .studio-views{padding:8px 8px 0}
+    .studio-view{height:auto;aspect-ratio:390/505}
+    .window-preview{min-height:178px}
     .works-group + .works-group{margin-top:36px;padding-top:30px}
     .work .wb,.pack{padding:17px}
   }
   @media(max-width:420px){
     .wrap{padding-inline:17px}
-    .hero h1{font-size:clamp(36px,11vw,45px)}
-    .hero p{font-size:17px}
+    .showcase h1{font-size:clamp(32px,9vw,38px)}
     .contact-box{padding:32px 18px}
   }
   @media(prefers-reduced-motion:reduce){
@@ -165,22 +203,54 @@
 </header>
 
 <main>
-<div class="hero">
-  <div class="wrap hero-layout">
-    <div>
-      <h1>Сайты для малого бизнеса</h1>
-      <p>Делаю сайты, где можно посмотреть цены, записаться на услугу или рассчитать заказ.</p>
-      <div class="hero-cta">
-        <a href="#works" class="btn">Сайты с онлайн-записью</a>
-        <a href="#demos" class="btn btn-ghost">Сайты с каталогом и расчётом</a>
-      </div>
+<div class="showcase">
+  <div class="wrap">
+    <div class="showcase-intro">
+      <h1>Сайты с записью и расчётом</h1>
+      <p>Я Антон Медведев. Делаю сайты для услуг, мебели и ремонта.</p>
+      <nav class="showcase-jumps" aria-label="Избранные работы">
+        <a href="#studio-preview">«Арсель» · запись ↓</a>
+        <a href="#windows-preview">ПРОСВЕТ · расчёт ↓</a>
+      </nav>
     </div>
-    <a class="hero-visual" href="https://tonys5794.github.io/forma-mebel/okna/" target="_blank" rel="noopener">
-      <figure>
-        <img src="/images/prosvet-home.jpg" width="1040" height="590" alt="" fetchpriority="high">
-        <figcaption>ПРОСВЕТ · демо сайта оконной компании ↗</figcaption>
-      </figure>
-    </a>
+    <div class="showcase-grid">
+      <article class="showcase-case" id="studio-preview" aria-labelledby="featured-arsel">
+        <p class="showcase-label">Клиентский сайт · Пермь</p>
+        <h2 id="featured-arsel">«Арсель»<span>Два филиала, прайс и онлайн-запись</span></h2>
+        <div class="studio-views">
+          <a class="studio-view" href="https://arselbeauty.github.io/#ceny" target="_blank" rel="noopener">
+            <img src="/images/arsel-prices-mobile.jpg" width="390" height="540" alt="Посмотреть прайс «Арсели» с выбором филиала">
+          </a>
+          <a class="studio-view" href="https://arselbeauty.github.io/#kontakty" target="_blank" rel="noopener">
+            <img src="/images/arsel-booking-mobile.jpg" width="390" height="540" alt="Открыть онлайн-запись «Арсели»">
+          </a>
+        </div>
+        <div class="showcase-actions">
+          <a class="case-action" href="https://arselbeauty.github.io/#kontakty" target="_blank" rel="noopener">Посмотреть онлайн-запись ↗</a>
+          <a class="case-text" href="#arsel">О проекте ↓</a>
+        </div>
+      </article>
+      <article class="showcase-case windows" id="windows-preview" aria-labelledby="featured-prosvet">
+        <p class="showcase-label">Интерактивное демо · Остекление</p>
+        <h2 id="featured-prosvet">ПРОСВЕТ<span>Измените ширину окна и сравните цену</span></h2>
+        <div class="window-preview">
+          <div class="sketch" aria-hidden="true">
+            <div class="window-frame" id="window-frame"></div>
+            <small id="window-size">140 × 140 см</small>
+          </div>
+          <div class="window-values">
+            <label for="window-width">Ширина <span id="window-width-label">140 см</span></label>
+            <input id="window-width" type="range" min="60" max="300" step="1" value="140" aria-valuetext="140 см">
+            <output class="estimate" for="window-width" id="window-price" aria-live="polite">18 460 ₽</output>
+            <small>Демо-цена за две створки и базовый профиль</small>
+          </div>
+        </div>
+        <div class="showcase-actions">
+          <a class="case-action" id="full-window-calc" href="https://tonys5794.github.io/forma-mebel/okna/calc.html" target="_blank" rel="noopener">Открыть полный расчёт ↗</a>
+          <a class="case-text" href="#prosvet">О проекте ↓</a>
+        </div>
+      </article>
+    </div>
   </div>
 </div>
 
@@ -189,12 +259,12 @@
     <div id="works" class="works-group">
       <div class="head"><h2>Сайты с записью</h2></div>
       <div class="work-grid">
-        <article class="work">
+        <article class="work" id="arsel">
           <div class="prev"><img src="/images/case-arsel.webp" width="1120" height="741" alt="" loading="lazy"></div>
           <div class="wb">
             <h3>«Арсель»</h3>
             <div class="cat">Студия и школа красоты · Пермь</div>
-            <p>На сайте студии можно выбрать один из двух филиалов, посмотреть прайс и перейти к записи. У школы своя страница с программами, ценами и работами учениц.</p>
+            <p>Посетитель выбирает филиал, смотрит прайс и переходит к выбору времени в DIKIDI. У школы своя страница с программами, ценами и работами учениц.</p>
             <div class="work-links">
               <a href="https://arselbeauty.github.io/" target="_blank" rel="noopener">Сайт студии ↗</a>
               <a href="https://arselbeauty.github.io/school/" target="_blank" rel="noopener">Сайт школы ↗</a>
@@ -202,7 +272,7 @@
           </div>
         </article>
         <article class="work">
-          <div class="prev"><img src="/images/case-elena.webp" width="1120" height="741" alt="" loading="lazy"></div>
+          <div class="prev mobile-detail"><img src="/images/elena-prices-mobile.jpg" width="390" height="540" alt="Прайс с кнопкой записи в мобильной версии" loading="lazy"></div>
           <div class="wb">
             <h3>Кабинет Елены</h3>
             <div class="cat">Депиляция, педикюр и обучение · Иркутск</div>
@@ -220,19 +290,23 @@
         <p>Интерактивные демо для оконных, мебельных и ремонтных компаний. Можно открыть карточку, изменить параметры и посмотреть результат.</p>
       </div>
       <div class="work-grid">
-        <article class="work">
+        <article class="work" id="prosvet">
           <div class="prev"><img src="/images/prosvet-calc.jpg" width="1040" height="590" alt="" loading="lazy"></div>
           <div class="wb">
             <h3>ПРОСВЕТ</h3>
             <div class="cat">Окна и остекление</div>
             <p>Посетитель задаёт размеры и комплектацию, видит ориентир по стоимости и может передать параметры в заявку на замер.</p>
+            <details class="case-note">
+              <summary>Пример данных в заявке</summary>
+              <p id="request-example">Окно 140 × 140 см, две створки, базовый профиль. Предварительный расчёт — 18 460 ₽.</p>
+            </details>
             <div class="work-links">
               <a href="https://tonys5794.github.io/forma-mebel/okna/calc.html" target="_blank" rel="noopener">Попробовать расчёт окон ↗</a>
               <a href="https://tonys5794.github.io/forma-mebel/okna/" target="_blank" rel="noopener">Открыть ПРОСВЕТ ↗</a>
             </div>
           </div>
         </article>
-        <article class="work">
+        <article class="work" id="forma">
           <div class="prev"><img src="/images/forma-product.jpg" width="1040" height="590" alt="" loading="lazy"></div>
           <div class="wb">
             <h3>ФОРМА</h3>
@@ -296,7 +370,7 @@
           <li>Настройка услуг, длительности и расписания в сервисе записи</li>
           <li>Подключение сервиса и тестовая запись с телефона</li>
         </ul>
-        <a href="#contact" class="btn btn-ghost">Обсудить сайт с записью</a>
+        <div class="pack-links"><a href="#contact" class="btn btn-ghost">Обсудить сайт с записью</a><a href="#arsel">Пример записи</a></div>
       </article>
       <article class="pack">
         <h3>Сайт с калькулятором</h3>
@@ -306,7 +380,7 @@
           <li>Передача параметров и суммы вместе с заявкой</li>
           <li>Проверка расчёта и доставки заявки</li>
         </ul>
-        <a href="#contact" class="btn btn-ghost">Обсудить калькулятор</a>
+        <div class="pack-links"><a href="#contact" class="btn btn-ghost">Обсудить калькулятор</a><a href="#prosvet">Пример расчёта</a></div>
       </article>
       <article class="pack">
         <h3>Каталог с расчётом</h3>
@@ -316,7 +390,7 @@
           <li>Один сценарий расчёта и форма заявки</li>
           <li>Дополнительные категории и админка по отдельной оценке</li>
         </ul>
-        <a href="#contact" class="btn btn-ghost">Обсудить каталог</a>
+        <div class="pack-links"><a href="#contact" class="btn btn-ghost">Обсудить каталог</a><a href="#forma">Пример каталога</a></div>
       </article>
     </div>
     <p class="pricing-note">До старта согласуем объём, срок, количество правок и точную сумму. Разработка оплачивается разово. Домен, хостинг и платные сервисы оплачиваются отдельно, если понадобятся.</p>
@@ -380,6 +454,29 @@
       menuButton.focus();
     }
   });
+
+  const widthInput = document.getElementById('window-width');
+  const fullCalculator = new URL(document.getElementById('full-window-calc').href);
+  const rubles = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
+  function updateWindowPreview() {
+    const width = widthInput.valueAsNumber;
+    const height = 140;
+    const squareMeterRate = 8500;
+    const additionalSash = 1800;
+    const size = width + ' × ' + height + ' см';
+    const price = rubles.format(width * height / 10000 * squareMeterRate + additionalSash);
+    widthInput.setAttribute('aria-valuetext', width + ' см');
+    document.getElementById('window-width-label').textContent = width + ' см';
+    document.getElementById('window-size').textContent = size;
+    document.getElementById('window-frame').style.setProperty('--frame-width', width * 0.6 + 18 + 'px');
+    document.getElementById('window-price').value = price;
+    fullCalculator.searchParams.set('width', width);
+    document.getElementById('full-window-calc').href = fullCalculator.href;
+    document.getElementById('request-example').textContent =
+      'Окно ' + size + ', две створки, базовый профиль. Предварительный расчёт — ' + price + '.';
+  }
+  widthInput.addEventListener('input', updateWindowPreview);
+  updateWindowPreview();
 </script>
 </body>
 </html>
