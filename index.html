@@ -337,13 +337,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #packages .examples p,#packages .estimate{line-height:1.55;font-size:17px;margin:0;color:#414145}
 #packages .estimate{max-width:740px;margin:28px 0 22px}
 @media(max-width:780px){#packages .examples article{grid-template-columns:1fr;gap:12px;padding:22px 0}#packages .examples p,#packages .estimate{font-size:16px}}
-</style></head>
+</style><style>header .menu{flex:1}header .menu a.btn{margin-left:auto}header .mobile-contact{display:none}@media(max-width:620px){header .menu a.btn{display:none}header .mobile-contact{display:inline-flex;background:var(--ink);color:white;padding:10px 15px;font-size:14px;border-radius:5px;text-decoration:none}}</style></head>
 <body id="top">
 
 <header>
   <div class="wrap">
     <nav aria-label="Основная навигация">
-      <a class="logo" href="#top">Антон Медведев</a>
+      
       <div class="menu" id="menu">
         <a href="#gallery" onclick="closeMenu()">Работы</a>
         <a href="#packages" onclick="closeMenu()">Стоимость</a>
@@ -351,7 +351,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <a href="#contact" class="btn" onclick="closeMenu()">Обсудить проект</a>
       </div>
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()">Меню</button>
-    </nav>
+    <a class="mobile-contact" href="#contact" onclick="closeMenu()">Обсудить проект</a></nav>
   </div>
 </header>
 
