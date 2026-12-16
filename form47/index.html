@@ -63,17 +63,16 @@
 .rotation #motion{background:#0b0c0e75;border-color:#ffffff20;}
 @media(max-width:700px){.showroom.hero{background:radial-gradient(ellipse 100% 42% at 50% 46%,#17191b,#101214 55%,#0b0c0e 95%);}.stagecar::after{background:none;}}
 
-/* V6.3 — the WebGL canvas has no visible rectangular boundary. */
+/* V6.4 — unmasked transparent canvas, defined podium edge. */
 .showroom.hero{background:#0b0c0e radial-gradient(ellipse 75% 55% at 50% 49%,#17191b 0%,#101214 44%,#0b0c0e 82%)}
 .showroom .experience,.showroom .stagecar,.showroom #webgl-mount,.showroom #webgl-mount canvas{background:transparent!important;border:0!important;box-shadow:none!important}
 .showroom .stagecar::after,.showroom .stagecar::before{display:none!important;content:none!important}
 .showroom .stagecar{isolation:auto;overflow:visible}
 #webgl-mount{
- -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 9%,#000 86%,transparent 100%);
- -webkit-mask-composite:source-in;
- mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 9%,#000 86%,transparent 100%);
- mask-composite:intersect;
+ -webkit-mask-image:none;
+ mask-image:none;
 }
+
 @media(max-width:700px){.showroom.hero{background:#0b0c0e radial-gradient(ellipse 100% 42% at 50% 46%,#17191b,#101214 55%,#0b0c0e 95%)}}
 
 </style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body><main><section class="hero showroom" id="top"><header class="head wrap"><a class="brand" href="#top">FORM<span>/</span><em>47</em><small>DETAILING & PROTECTION</small></a><nav class="nav"><a href="#services">Услуги</a><a href="#work">Результат</a><a href="#calc">Стоимость</a></nav><a class="cta" href="#calc">Рассчитать защиту ↗</a><button class="menu-toggle" aria-label="Меню" aria-expanded="false">☰</button></header>
@@ -106,9 +105,9 @@ function createStudio(RoomEnvironment){
  const env=pmrem.fromScene(room,.05);scene.environment=env.texture;scene.environmentIntensity=.37;room.dispose();pmrem.dispose();
  scene.add(new T.HemisphereLight(0xe7e6e2,0x202124,.26));const key=new T.DirectionalLight(0xf2eee6,.82);key.position.set(-3.8,7.2,5.5);key.castShadow=true;key.shadow.mapSize.set(innerWidth<650?1024:2048,innerWidth<650?1024:2048);Object.assign(key.shadow.camera,{left:-4.3,right:4.3,top:4.3,bottom:-4.3,near:.5,far:22});key.shadow.normalBias=.018;key.shadow.bias=-.00015;key.shadow.radius=3;scene.add(key);
  const rim=new T.DirectionalLight(0xc8d1d9,.62);rim.position.set(3.9,3,-5);scene.add(rim);const fill=new T.DirectionalLight(0xf0eee8,.12);fill.position.set(5,2,4);scene.add(fill);
- const podium=new T.Group();scene.add(podium);const bottom=new T.Mesh(new T.CylinderGeometry(2.94,2.98,.16,128),new T.MeshStandardMaterial({color:0x101113,metalness:.28,roughness:.72}));bottom.position.y=-.065;bottom.receiveShadow=true;podium.add(bottom);
- const top=new T.Mesh(new T.CylinderGeometry(2.86,2.92,.085,128),new T.MeshStandardMaterial({color:0x151719,metalness:.18,roughness:.84}));top.position.y=.04;top.receiveShadow=true;podium.add(top);
- const ring=new T.Mesh(new T.TorusGeometry(2.93,.012,8,160),new T.MeshStandardMaterial({color:0x242629,emissive:0x000000,emissiveIntensity:0,metalness:.28,roughness:.75}));ring.rotation.x=Math.PI/2;ring.position.y=.012;podium.add(ring);
+ const podium=new T.Group();scene.add(podium);const bottom=new T.Mesh(new T.CylinderGeometry(2.94,2.98,.16,128),new T.MeshStandardMaterial({color:0x24272b,metalness:.25,roughness:.62}));bottom.position.y=-.065;bottom.receiveShadow=true;podium.add(bottom);
+ const top=new T.Mesh(new T.CylinderGeometry(2.86,2.92,.085,128),new T.MeshStandardMaterial({color:0x303338,metalness:.18,roughness:.74}));top.position.y=.04;top.receiveShadow=true;podium.add(top);
+ const ring=new T.Mesh(new T.TorusGeometry(2.93,.012,8,160),new T.MeshStandardMaterial({color:0x41454a,emissive:0x000000,emissiveIntensity:0,metalness:.28,roughness:.65}));ring.rotation.x=Math.PI/2;ring.position.y=.012;podium.add(ring);
  const floorShadow=makeShadow();floorShadow.scale.set(1.25,2.4,1);floorShadow.position.y=-.16;floorShadow.material.opacity=.83;scene.add(floorShadow);
  // No rectangular shadow receiver: soft radial floor contact shadow and podium shadows remain.
  turntable=new T.Group();scene.add(turntable);turntable.add(makeShadow());turntable.rotation.y=angle;
