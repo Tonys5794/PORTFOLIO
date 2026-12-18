@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="studio.css?v=10">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script defer src="studio.js?v=10.1"></script>
-</head>
+<style>.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}.review-grid article{border-top:1px solid currentColor;padding:24px 0}.review-grid h3{font-size:25px;margin:12px 0 4px}.review-grid small{opacity:.7}.review-grid p{line-height:1.6}.review-stars{color:#e54c24;letter-spacing:4px}#lead-form{display:grid;gap:12px;margin:20px 0}#lead-form label{display:grid;gap:6px}#lead-form input:not([type=checkbox]){width:100%;padding:12px;border:1px solid #777;background:transparent;color:inherit;font:inherit}#lead-form .lead-consent{display:flex;align-items:center;font-size:12px}#lead-status{font-size:12px}@media(max-width:680px){.review-grid{grid-template-columns:1fr;gap:8px}}</style></head>
 <body>
 <header id="top">
   <div class="page bar">
@@ -137,7 +137,7 @@
   </div>
  </div>
 </section>
-<section class="faq light" id="faq">
+<section class="light" id="reviews"><div class="page block"><span class="overline">Примеры отзывов · демонстрация</span><h2>После визита</h2><div class="review-grid"><article><span class="review-stars" aria-label="Пример оценки: 5 из 5">★★★★★</span><h3>BMW M5</h3><small>Защитная плёнка</small><p>Пример: аккуратная оклейка передней части, края плёнки практически незаметны.</p></article><article><span class="review-stars" aria-label="Пример оценки: 5 из 5">★★★★★</span><h3>Audi A6</h3><small>Полировка и керамика</small><p>Пример: кузов стал заметно ярче, отражения чётче.</p></article><article><span class="review-stars" aria-label="Пример оценки: 5 из 5">★★★★★</span><h3>Volkswagen Tiguan</h3><small>Химчистка</small><p>Пример: салон чистый, без разводов на обивке.</p></article></div></div></section><section class="faq light" id="faq">
  <div class="page block faq-layout">
   <div><h2>До визита<br><span>в студию</span></h2><div class="photo pic-check" role="img" aria-label="Проверка кузова под инспекционным светом"></div></div>
   <div class="questions">
@@ -166,9 +166,9 @@
  <button class="close" aria-label="Закрыть" autofocus></button>
  <h2 id="est-title">Ваш расчёт</h2>
  <pre id="summary"></pre>
- <div class="action-row"><button id="copy" class="btn">Копировать</button><button class="btn outline" id="download">Скачать .txt ↓</button></div>
+ <form id="lead-form"><label>Имя<input name="name" autocomplete="given-name" required maxlength="80"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label><label class="lead-consent"><input type="checkbox" required> Согласен на передачу контактов для обработки заявки</label><button class="btn" type="submit">Оставить заявку ↗</button><p id="lead-status" role="status">Демо: отправка будет доступна после подключения Telegram.</p></form><div class="action-row"><button id="copy" class="btn">Копировать</button><button class="btn outline" id="download">Скачать .txt ↓</button></div>
  <button class="line-link" id="link">Скопировать ссылку на расчёт <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
  <div role="status" id="notice"></div>
 </div></dialog>
-</body>
+<script>document.getElementById('lead-form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('lead-status').textContent='Telegram пока не подключён. Заявка не отправлена.'});</script></body>
 </html>
