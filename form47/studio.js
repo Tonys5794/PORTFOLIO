@@ -47,6 +47,7 @@ const packages={
 };
 const fmt=new Intl.NumberFormat('ru-RU'),rub=n=>fmt.format(n)+' ₽';
 const adds=$$('[data-add]'), classes=$$('[data-class]'),parts=$$('[data-zone]');
+let services=new Set(['ppf']);
 let car=1,pkg='ppf',selected=new Set(['front']),summaryText='',estimateURL='';
 const viewer=$('#viewer'),studio=$('#studio'),estimate=$('#estimate');
 let modelLoaded=false,viewerAPI;
@@ -69,7 +70,7 @@ function flip(id){
  selected.has(id)?selected.delete(id):selected.add(id);update();
 }
 function choosePackage(id){
- pkg=id;if(id==='ppf'&&!selected.size) selected.add('front');
+ services.add(id);pkg=services.has('ppf')?'ppf':services.has('ceramic')?'ceramic':'interior';if(id==='ppf'&&!selected.size) selected.add('front');
  update();
  if(id!=='interior')start3D();
 }
@@ -80,54 +81,62 @@ function restore(){
  const args=new URLSearchParams(location.search);
  car=Number(classes.find(x=>x.dataset.class===args.get('class'))?.dataset.class||1);
  pkg=Object.hasOwn(packages,args.get('service'))?args.get('service'):'ppf';
+ services=new Set(args.has('services')?args.get('services').split(',').filter(id=>Object.hasOwn(packages,id)):[pkg]);
+ pkg=services.has('ppf')?'ppf':services.has('ceramic')?'ceramic':'interior';
  selected=new Set((args.get('areas')||'front').split(',').filter(id=>Object.hasOwn(zones,id)));
  if(!selected.size)selected.add('front');
  adds.forEach((a,i)=>a.checked=(args.get('plus')||'').split(',').includes(String(i)));
  if(adds.some(a=>a.checked))$('.extras').open=true;
 }
 function update(){
- const ppf=pkg==='ppf',full=ppf&&selected.size===4,front=ppf&&selected.size===1&&selected.has('front'),valid=!ppf||selected.size>0;
+ const ppf=pkg==='ppf',full=ppf&&selected.size===4,front=ppf&&selected.size===1&&selected.has('front'),valid=services.size>0&&(!ppf||selected.size>0);
  const set=packages[pkg];
  let price=set.price, time=set.time;
  if(ppf){
   price=full?175000:[...selected].reduce((n,k)=>n+zones[k],0);
   time=full?'5–7 дней':front?'2–3 дня':selected.size>1?'3–5 дней':'1–2 дня';
  }
+ const other=[...services].filter(id=>id!=='ppf');
+ if(!ppf)price=0;
+ price+=other.reduce((n,id)=>n+packages[id].price,0);
+ const durations=ppf?(full?[5,7]:front?[2,3]:selected.size>1?[3,5]:[1,2]):[0,0];
+ time='Ориентир: '+(durations[0]+other.length)+'–'+(durations[1]+other.length*2)+' дн.';
  const extra=adds.filter(b=>b.checked);
  const cost=Math.round(price*car)+extra.reduce((n,b)=>n+Number(b.value),0);
- const total=valid?'от '+rub(cost):'Выберите зону';
+ const total=valid?'от '+rub(cost):services.size?'Выберите зону':'Выберите услуги';
  $('.live-total').textContent=total;$('#total').textContent=total;$('#time').textContent=valid?time:'';
- $('#saving').hidden=!full;
- $('#saving').textContent=full?'Полная оклейка дешевле на '+rub(6000*car):'';
+ $('#saving').hidden=!full&&other.length===0;
+ $('#saving').textContent=[full?'Полная оклейка дешевле на '+rub(6000*car):'',...other.map(id=>packages[id].label+' · '+rub(packages[id].price*car))].filter(Boolean).join(' / ');
  $('#save').disabled=!valid;
  classes.forEach(b=>press(b,Number(b.dataset.class)===car));
- $$('[data-pkg]').forEach(b=>press(b,b.dataset.pkg===pkg));
+ $$('[data-pkg]').forEach(b=>press(b,services.has(b.dataset.pkg)));
  $('#zones').hidden=!ppf;
- $('.package-info').hidden=ppf;
- $('.package-info h3').textContent=set.label;
- $('.package-info p').textContent=set.desc||'';
+ $('.package-info').hidden=ppf||!services.size;
+ $('.package-info h3').textContent=other.map(id=>packages[id].label).join(' + ');
+ $('.package-info p').textContent=other.map(id=>packages[id].desc).join(' ');
  $('#dock').hidden=pkg==='interior';
  $('#interior-preview').hidden=pkg!=='interior';
  $('.expand').hidden=pkg==='interior';
  press($('[data-set="front"]'),front);press($('[data-set="all"]'),full);
  parts.forEach(b=>{press(b,selected.has(b.dataset.zone));b.querySelector('b').textContent=rub(zones[b.dataset.zone]*car)});
  let carName=$('[data-class][aria-pressed=true]').textContent;
- let rows=['FORM 47  /  '+carName,full?'Полная оклейка кузова':set.label,''];
+ let rows=['FORM 47  /  '+carName,ppf?(full?'Полная оклейка кузова':set.label):'Выбранные услуги',''];
  if(ppf){
   parts.filter(b=>selected.has(b.dataset.zone)).forEach(b=>rows.push(b.querySelector('span').firstChild.textContent+'  ·  '+b.querySelector('b').textContent));
   if(full)rows.push('Скидка за комплекс  ·  −'+rub(6000*car))
- }else rows.push('Основные работы  ·  '+rub(price*car));
+ }
+ other.forEach(id=>rows.push(packages[id].label+'  ·  '+rub(packages[id].price*car)));
  extra.forEach(b=>rows.push(b.dataset.add+'  ·  '+rub(Number(b.value))));
  summaryText=[...rows,'','Итого '+total,'Срок работ  ·  '+time,'','Демонстрационный расчёт. Точную цену уточняют после осмотра.'].join('\n');
  const url=new URL(location.href);
- url.search='';url.searchParams.set('v','10.0');url.searchParams.set('class',String(car));url.searchParams.set('service',pkg);
+ url.search='';url.searchParams.set('v','10.1');url.searchParams.set('class',String(car));url.searchParams.set('service',pkg);url.searchParams.set('services',[...services].join(','));
  if(ppf)url.searchParams.set('areas',[...selected].join(','));
  if(extra.length)url.searchParams.set('plus',extra.map(n=>adds.indexOf(n)).join(','));
  url.hash='calc';estimateURL=url.href;
  refreshViewer();
 }
 classes.forEach(b=>b.onclick=()=>{car=Number(b.dataset.class);update()});
-$$('[data-pkg]').forEach(b=>b.onclick=()=>choosePackage(b.dataset.pkg));
+$$('[data-pkg]').forEach(b=>b.onclick=()=>{const id=b.dataset.pkg;if(services.has(id)){services.delete(id);pkg=services.has('ppf')?'ppf':services.has('ceramic')?'ceramic':'interior';update()}else choosePackage(id)});
 $$('[data-set]').forEach(b=>b.onclick=()=>setZones(b.dataset.set==='all'));
 parts.forEach(b=>b.onclick=()=>flip(b.dataset.zone));
 adds.forEach(b=>b.onchange=update);
