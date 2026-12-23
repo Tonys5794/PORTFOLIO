@@ -1,3 +1,51 @@
+// FORM 47 • Share downloads between predictive warmup and the interactive viewer.
+// CDN first; fall back to the original source without duplicating an active transfer.
+const modelUrls=['https://cdn.jsdelivr.net/gh/supercar3d/supercar_3D_asssets@main/basic/bmw/m5/m5.glb','https://raw.githubusercontent.com/supercar3d/supercar_3D_asssets/main/basic/bmw/m5/m5.glb'];
+let engineTask,bufferTask,downloadProgress=0,progressListener;
+function deadline(p,ms,label){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(label)),ms)})]).finally(()=>clearTimeout(timer));}
+function engine(){
+ if(!engineTask)engineTask=(async()=>{
+ const providers=[
+ {name:'jsDelivr',modules:()=>Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/loaders/DRACOLoader.js'),import('three/addons/environments/RoomEnvironment.js')]),decoder:'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/'},
+ {name:'esm.sh',modules:()=>Promise.all([import('https://esm.sh/three@0.170.0'),import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js'),import('https://esm.sh/three@0.170.0/examples/jsm/loaders/DRACOLoader.js'),import('https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js')]),decoder:'https://www.gstatic.com/draco/versioned/decoders/1.5.7/'}
+ ];
+  let err;
+  for(const provider of providers){try{return {modules:await deadline(provider.modules(),9000,'Превышено время подключения '+provider.name),provider};}catch(e){err=e;console.warn(provider.name,e);}}
+  throw Error('Не удалось подключить 3D-движок: '+(err?.message||err));
+ })().catch(e=>{engineTask=null;throw e;});
+ return engineTask;
+}
+function progress(value){downloadProgress=value;progressListener?.(value);}
+async function fetchGlb(url){
+ const controller=new AbortController();let idle;
+ const arm=ms=>{clearTimeout(idle);idle=setTimeout(()=>controller.abort(),ms);};
+ const totalTimeout=setTimeout(()=>controller.abort(),90000);
+ arm(7000);
+ try{
+  const response=await fetch(url,{signal:controller.signal,cache:'force-cache'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const len=Number(response.headers.get('content-length'))||8170204;
+  arm(15000);
+  if(!response.body){const buffer=await response.arrayBuffer();progress(89);return buffer;}
+  const reader=response.body.getReader(),chunks=[];let total=0;
+  while(true){const {done,value}=await reader.read();if(done)break;arm(15000);chunks.push(value);total+=value.byteLength;progress(Math.min(89,total/len*89));}
+  const all=new Uint8Array(total);let at=0;for(const c of chunks){all.set(c,at);at+=c.length;}
+  return all.buffer;
+ } finally {clearTimeout(idle);clearTimeout(totalTimeout);}
+}
+function checkGlb(buffer){if(buffer.byteLength<20||new DataView(buffer).getUint32(0,true)!==0x46546c67)throw Error('Получен не GLB-файл');return buffer;}
+function modelBuffer(listener){
+ if(listener){progressListener=listener;listener(downloadProgress);}
+ if(!bufferTask)bufferTask=(async()=>{
+  let failure;
+  for(const url of modelUrls){try{return checkGlb(await fetchGlb(url));}catch(e){failure=e;progress(0);console.warn('FORM47 model source:',e);}}
+  throw failure||Error('Не удалось получить модель');
+ })().catch(e=>{bufferTask=null;throw e;});
+ return bufferTask;
+}
+// Download only; no WebGL context, rendering or scene creation until the viewer is requested.
+export function warmup(){return Promise.allSettled([engine(),modelBuffer()]);}
+
 // FORM 47 • The same WebGL scene drives the configurator and the full-screen viewer.
 export function init({flip,onReady}){
 let mode='ppf',selected=['front'],top=false,tilt=.215,hover='',lastPick=0;
@@ -8,7 +56,7 @@ let ppfFront=1,ppfWidth=2,ppfHeight=1.45,paintMeshes=[];
 const ui={stage:document.getElementById('stagecar'),poster:document.getElementById('car-view'),mount:document.getElementById('webgl-mount'),status:document.getElementById('model-status'),msg:document.getElementById('model-message'),progress:document.getElementById('model-progress'),retry:document.getElementById('model-retry'),paintName:document.getElementById('paint-name')};
 const colors={blue:['#2d4560','Синий металлик'],silver:['#737b82','Графит'],black:['#16181d','Чёрный графит'],red:['#98283a','Красный кармин'],green:['#176344','Зелёный металлик'],white:['#e4e6df','Белый перламутр']};
 const finishes={gloss:{roughness:.29,metalness:.63,clearcoat:.62,clearcoatRoughness:.21,env:.82},matte:{roughness:.78,metalness:.20,clearcoat:.02,clearcoatRoughness:.70,env:.36},ceramic:{roughness:.17,metalness:.58,clearcoat:.94,clearcoatRoughness:.12,env:.98}};
-const modelUrls=['https://raw.githubusercontent.com/supercar3d/supercar_3D_asssets/main/basic/bmw/m5/m5.glb','https://cdn.jsdelivr.net/gh/supercar3d/supercar_3D_asssets@main/basic/bmw/m5/m5.glb'];
+
 let T,renderer,scene,camera,loader,draco,turntable,vehicle,paintMaterials=[],activePaint='silver',activeFinish='gloss',ready=false,loading=false,angle=-Math.PI*.28,desiredAngle=angle,drag=null,visible=true,last=0,raf=0,initialized=false,resizeObserver,intersectionObserver;
 const swatches=[...document.querySelectorAll('[data-paint]')],finishBtns=[...document.querySelectorAll('[data-finish]')],viewBtns=[...document.querySelectorAll('[data-view]')];
 
@@ -167,21 +215,10 @@ function attach(gltf){
  if(count===0)throw Error('В файле нет мешей');vehicle=fit;turntable.add(fit);
  bindCoat();ready=true;loading=false;ui.stage.classList.add('model-ready');ui.status.hidden=true;setControls();layout();paintUpdate();onReady()
 }
-async function fetchGlb(url,signal){const response=await fetch(url,{signal,cache:'force-cache'});if(!response.ok)throw Error('HTTP '+response.status);const len=Number(response.headers.get('content-length'))||8170204;if(!response.body){return response.arrayBuffer();}const reader=response.body.getReader(),chunks=[];let total=0;while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);total+=value.byteLength;status('Загружаем BMW…','loading',Math.min(89,total/len*89));}let all=new Uint8Array(total),at=0;for(const c of chunks){all.set(c,at);at+=c.length;}return all.buffer;}
-function checkGlb(buffer){if(buffer.byteLength<20||new DataView(buffer).getUint32(0,true)!==0x46546c67)throw Error('Получен не GLB-файл');return buffer;}
-let engineSource='';
-function deadline(p,ms,label){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(label)),ms)})]).finally(()=>clearTimeout(timer));}
 async function setup(){
  if(initialized)return;
- status('Загружаем BMW…','loading',5);
- const providers=[
- {name:'jsDelivr',modules:()=>Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/loaders/DRACOLoader.js'),import('three/addons/environments/RoomEnvironment.js')]),decoder:'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/'},
- {name:'esm.sh',modules:()=>Promise.all([import('https://esm.sh/three@0.170.0'),import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js'),import('https://esm.sh/three@0.170.0/examples/jsm/loaders/DRACOLoader.js'),import('https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js')]),decoder:'https://www.gstatic.com/draco/versioned/decoders/1.5.7/'}
- ];
- let modules,provider,err;
- for(const source of providers){try{modules=await deadline(source.modules(),12000,'Превышено время подключения '+source.name);provider=source;break;}catch(e){err=e;console.warn(source.name,e)}}
- if(!modules)throw Error('Не удалось подключить 3D-движок: '+(err?.message||err));
- T=modules[0];engineSource=provider.name;
+ const {modules,provider}=await engine();
+ T=modules[0];
  try{createStudio(modules[3].RoomEnvironment);}catch(e){throw Error('Ошибка WebGL: '+e.message);}
  draco=new modules[2].DRACOLoader();draco.setDecoderPath(provider.decoder);draco.setWorkerLimit(2);loader=new modules[1].GLTFLoader();loader.setDRACOLoader(draco);initialized=true;
 }
@@ -189,18 +226,14 @@ async function setup(){
 async function load(){
  if(loading)return;loading=true;ready=false;ui.stage.classList.remove('model-ready');setControls();
  try{
-  await setup();let buffer,failure;
-  for(const url of modelUrls){
-   const ctrl=new AbortController();
-   const timeout=setTimeout(()=>ctrl.abort(),22000);
-   try{buffer=checkGlb(await fetchGlb(url,ctrl.signal));break}
-   catch(e){failure=e}finally{clearTimeout(timeout)}
-  }
-  if(!buffer)throw failure||Error('Не удалось получить модель');
+  status('Загружаем BMW…','loading',5);
+  const [buffer]=await Promise.all([modelBuffer(value=>{if(loading)status('Загружаем BMW…','loading',Math.max(5,value));}),setup()]);
+  progressListener=null;
   status('Готовим 3D-модель…','loading',95);
   attach(await deadline(loader.parseAsync(buffer,''),32000,'Ошибка чтения 3D-модели'));
+  bufferTask=null;downloadProgress=0;
  }catch(e){
-  console.warn('FORM47 3D:',e);ready=false;loading=false;setControls();
+  progressListener=null;console.warn('FORM47 3D:',e);ready=false;loading=false;setControls();
   status('Модель недоступна. Можно рассчитать стоимость без 3D.','error');
  }
 }
