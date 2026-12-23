@@ -50,11 +50,13 @@ const adds=$$('[data-add]'), classes=$$('[data-class]'),parts=$$('[data-zone]');
 let services=new Set(['ppf']);
 let car=1,pkg='ppf',selected=new Set(['front']),summaryText='',estimateURL='';
 const viewer=$('#viewer'),studio=$('#studio'),estimate=$('#estimate');
-let modelLoaded=false,viewerAPI;
+let modelLoaded=false,viewerAPI,modelModule;
+function getModelModule(){return modelModule||(modelModule=import('./model.js?v=10.2').catch(err=>{modelModule=null;throw err}));}
+function warm3D(){getModelModule().then(m=>m.warmup()).catch(()=>{});}
 function start3D(){
  if(modelLoaded)return;
  modelLoaded=true;
- import('./model.js?v=10').then(({init})=>{viewerAPI=init({flip,onReady:refreshViewer});refreshViewer()}).catch(err=>{
+ getModelModule().then(({init})=>{viewerAPI=init({flip,onReady:refreshViewer});refreshViewer()}).catch(err=>{
   modelLoaded=false;$('#model-message').textContent='3D недоступно. Расчёт работает без модели.';
   $('#model-retry').hidden=false;$('#model-retry').onclick=start3D;
   console.warn(err);
@@ -129,7 +131,7 @@ function update(){
  extra.forEach(b=>rows.push(b.dataset.add+'  ·  '+rub(Number(b.value))));
  summaryText=[...rows,'','Итого '+total,'Срок работ  ·  '+time,'','Демонстрационный расчёт. Точную цену уточняют после осмотра.'].join('\n');
  const url=new URL(location.href);
- url.search='';url.searchParams.set('v','10.1');url.searchParams.set('class',String(car));url.searchParams.set('service',pkg);url.searchParams.set('services',[...services].join(','));
+ url.search='';url.searchParams.set('v','10.2');url.searchParams.set('class',String(car));url.searchParams.set('service',pkg);url.searchParams.set('services',[...services].join(','));
  if(ppf)url.searchParams.set('areas',[...selected].join(','));
  if(extra.length)url.searchParams.set('plus',extra.map(n=>adds.indexOf(n)).join(','));
  url.hash='calc';estimateURL=url.href;
@@ -165,5 +167,12 @@ $('#configure').onclick=()=>{
 restore();update();
 const sceneObserver=new IntersectionObserver(entries=>{
  if(entries.some(e=>e.isIntersecting)&&pkg!=='interior'){start3D();sceneObserver.disconnect()}
-},{rootMargin:'400px'});
+},{rootMargin:'900px'});
 sceneObserver.observe($('#calc'));
+// Warm the 3D dependencies after the hero completes on sufficiently fast connections.
+// Data-saving/mobile visitors still get the normal on-demand loading path.
+const connection=navigator.connection;
+const canWarm=()=>!connection?.saveData&&!['slow-2g','2g','3g'].includes(connection?.effectiveType)&&matchMedia('(pointer:fine)').matches;
+function scheduleWarm(){if(!canWarm()||modelLoaded)return;const run=()=>{if(!document.hidden&&!modelLoaded&&canWarm())warm3D()};if(window.requestIdleCallback)requestIdleCallback(run,{timeout:2500});else setTimeout(run,1200);}
+if(document.readyState==='complete')scheduleWarm();else window.addEventListener('load',scheduleWarm,{once:true});
+$('[data-studio]').forEach(b=>{b.addEventListener('pointerenter',()=>{if(canWarm()&&!modelLoaded)warm3D()},{once:true});b.addEventListener('focus',()=>{if(canWarm()&&!modelLoaded)warm3D()},{once:true})});
